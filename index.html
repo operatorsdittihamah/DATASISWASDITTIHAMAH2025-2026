@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Data Siswa SDIT Tihamah</title>
+
+<!-- DataTables CSS -->
+<link rel="stylesheet" href="https://cdn.datatables.net/2.1.5/css/dataTables.dataTables.css"/>
+
+<style>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+
+    background-image: url('bg.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Container */
+.container {
+    max-width: 95%;
+    margin: 50px auto;
+    padding: 40px;
+
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(10px);
+
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+
+    text-align: center;
+}
+
+/* Logo */
+.logo {
+    width: 100px;
+    margin-bottom: 10px;
+}
+
+/* Judul */
+h1 {
+    margin-bottom: 20px;
+}
+
+/* Hover tabel */
+table.dataTable tbody tr:hover {
+    background-color: #ffe0e0 !important;
+}
+
+/* Supaya tabel full & bisa scroll */
+table.dataTable {
+    width: 100% !important;
+}
+
+div.dataTables_wrapper {
+    overflow-x: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="LOGO SDIT 2023.png" class="logo">
+
+    <h1>DATA SISWA SDIT TIHAMAH TAHUN AJARAN 2025/2026</h1>
+
+    <table id="pizzaPrice" class="display" style="width:100%">
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>NIPD</th>
+                <th>JK</th>
+                <th>NISN</th>
+                <th>Tempat Lahir</th>
+                <th>Tanggal Lahir</th>
+                <th>NIK</th>
+                <th>Agama</th>
+                <th>Alamat</th>
+                <th>Nama Ayah</th>
+                <th>Nama Ibu</th>
+                <th>Kelas</th>
+            </tr>
+        </thead>
+    </table>
+
+</div>
+
+<!-- JS -->
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+<script src="https://cdn.datatables.net/2.3.7/js/dataTables.js"></script>
+
+<script>
+new DataTable('#pizzaPrice', {
+    ajax: {
+        url: 'https://script.google.com/macros/s/AKfycbxFhhC9EwIVAW9WdyP1Xnst5aEs7dJ72C6J91gYczlihCHhYFZ6OLdskSxN3iY7hVxK/exec',
+        dataSrc: 'data'
+    },
+
+    scrollX: true, // ✅ scroll kanan kiri
+
+    columns: [
+        { data: 'nama' },
+        { data: 'nipd' },
+        { data: 'jk' },
+        { data: 'nisn' },
+        { data: 'tempat lahir' },
+
+        { 
+            data: 'tanggal lahir',
+            render: function(data) {
+                if (!data) return '';
+
+                let tanggal = new Date(data);
+
+                let hari = tanggal.getDate();
+                let bulan = tanggal.toLocaleString('id-ID', { month: 'long' });
+                let tahun = tanggal.getFullYear();
+
+                return hari + ' ' + bulan + ' ' + tahun;
+            }
+        },
+
+        { data: 'nik' },
+        { data: 'agama' },
+        { data: 'alamat' },
+        { data: 'nama ayah' },
+        { data: 'nama ibu' },
+        { data: 'kelas' }
+    ],
+
+    pageLength: 1000, // ✅ tampilkan 1000 data
+
+    lengthMenu: [[10, 25, 50, 100, 500, 1000], [10, 25, 50, 100, 500, 1000]],
+
+    language: {
+        search: "Cari:",
+        lengthMenu: "Tampilkan _MENU_ data",
+        info: "Menampilkan _START_ - _END_ dari _TOTAL_ data",
+        paginate: {
+            next: "→",
+            previous: "←"
+        }
+    }
+});
+</script>
+
+</body>
+</html>
